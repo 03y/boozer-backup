@@ -1,0 +1,11 @@
+[Unit]
+Description=Send a Telegram alert that the boozer backup failed
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+EnvironmentFile=/etc/boozer-backup.env
+ExecStart=/usr/local/bin/boozer-backup-alert.sh
+TimeoutStartSec=5min

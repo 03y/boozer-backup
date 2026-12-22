@@ -1,0 +1,10 @@
+[Unit]
+Description=Run the boozer backup every night
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+# If the server was off at 03:15, run at the next boot.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,17 @@
+[Unit]
+Description=Back up the boozer database to OVH Object Storage
+Wants=network-online.target
+After=network-online.target postgresql.service
+OnFailure=boozer-backup-alert.service
+
+[Service]
+Type=oneshot
+User=postgres
+EnvironmentFile=/etc/boozer-backup.env
+ExecStart=/usr/local/bin/boozer-backup.sh
+TimeoutStartSec=15min
+
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
